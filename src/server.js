@@ -27,6 +27,9 @@ const DISCLAIMER =
   "Informational only — verify legally binding deadlines with the competent authority. Not legal advice.";
 
 const app = express();
+// Behind a TLS-terminating proxy (Railway), req.protocol is "http" unless Express trusts
+// X-Forwarded-Proto; @x402/express builds the 402 resource.url from req.protocol.
+app.set("trust proxy", 1);
 
 // With CDP credentials set (production/mainnet), use Coinbase's authenticated
 // facilitator config; otherwise fall back to the plain URL (testnet).
